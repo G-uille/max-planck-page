@@ -8,6 +8,8 @@ import {
   Devices,
   WorkspacePremium,
   MenuBook,
+  ChevronLeft,
+  ChevronRight,
 } from "@mui/icons-material";
 import CoursesBreadcrumbs from "./CoursesBreadcrumbs";
 import { useNavigate } from "react-router-dom";
@@ -116,21 +118,34 @@ const CourseHeader = ({ course }) => {
 
 const CoursePurchaseCard = ({ course }) => {
   const navigate = useNavigate();
+  const images = Array.isArray(course.images) && course.images.length
+    ? course.images.map((image) => typeof image === "string" ? image : image.url).filter(Boolean)
+    : course.fileURL
+      ? [course.fileURL]
+      : [];
+  const [imageIndex, setImageIndex] = React.useState(0);
+
+  React.useEffect(() => setImageIndex(0), [course.slug]);
 
   return (
     <aside className="ap-bg-white ap-text-[#111111] ap-border ap-border-[#DDD3B8] ap-rounded-2xl ap-overflow-hidden ap-shadow-[0_18px_50px_rgba(0,0,0,0.18)] ap-h-fit lg:ap-sticky lg:ap-top-6">
       <div className="ap-relative ap-bg-[#111111] ap-h-[220px]">
-        <img
-          src={course.fileURL}
-          alt={course.titulo}
+        {images[imageIndex] && <img
+          src={images[imageIndex]}
+          alt={`${course.titulo}${images.length > 1 ? ` - imagen ${imageIndex + 1}` : ""}`}
           className="ap-w-full ap-h-full ap-object-cover ap-opacity-90"
-        />
+        />}
 
         <div className="ap-absolute ap-inset-0 ap-flex ap-items-center ap-justify-center">
           <div className="ap-w-16 ap-h-16 ap-rounded-full ap-bg-white ap-flex ap-items-center ap-justify-center ap-shadow-lg">
             <span className="ap-text-[#111111] ap-text-3xl ap-ml-1">▶</span>
           </div>
         </div>
+        {images.length > 1 && <>
+          <button type="button" aria-label="Imagen anterior" onClick={() => setImageIndex((current) => (current - 1 + images.length) % images.length)} className="ap-absolute ap-left-3 ap-top-1/2 ap--translate-y-1/2 ap-w-9 ap-h-9 ap-rounded-full ap-bg-black/60 ap-text-white ap-flex ap-items-center ap-justify-center"><ChevronLeft fontSize="small" /></button>
+          <button type="button" aria-label="Imagen siguiente" onClick={() => setImageIndex((current) => (current + 1) % images.length)} className="ap-absolute ap-right-3 ap-top-1/2 ap--translate-y-1/2 ap-w-9 ap-h-9 ap-rounded-full ap-bg-black/60 ap-text-white ap-flex ap-items-center ap-justify-center"><ChevronRight fontSize="small" /></button>
+          <div className="ap-absolute ap-bottom-3 ap-left-1/2 ap--translate-x-1/2 ap-flex ap-gap-1.5">{images.map((_, index) => <button key={index} type="button" aria-label={`Ver imagen ${index + 1}`} onClick={() => setImageIndex(index)} className={`ap-w-2 ap-h-2 ap-rounded-full ${index === imageIndex ? "ap-bg-[#FFC730]" : "ap-bg-white/70"}`} />)}</div>
+        </>}
       </div>
 
       <div className="ap-p-6">

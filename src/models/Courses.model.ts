@@ -32,6 +32,7 @@ export interface Course {
   status?: boolean;
   fechaInicioFin?: string;
   fileURL?: string;
+  images?: Array<{ uuid?: string; url: string; name?: string }>;
   modalidad: {
     enVivo: boolean;
     onDemand: boolean;
