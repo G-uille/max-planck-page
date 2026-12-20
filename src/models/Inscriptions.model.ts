@@ -7,5 +7,6 @@ export interface Inscripcions {
   courseId: number;
   dueDate: string | Date;
   phone: string;
+  smsOptIn?: boolean;
   whatsappOptIn: boolean;
 }

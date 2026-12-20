@@ -24,7 +24,7 @@ const getDiscountInfo = (course: any, item: any) => {
         : 0;
 
   const discountPercent = Number(course?.descuento || 0);
-  const hasDiscount = currentPrice > 0 && oldPrice > currentPrice;
+  const hasDiscount = !course.purchase && currentPrice > 0 && oldPrice > currentPrice;
   const discountAmount = hasDiscount ? oldPrice - currentPrice : 0;
 
   return {
@@ -270,7 +270,7 @@ const CourseCatalogCard = ({ course }: { course: any }) => {
                 </span>
 
                 <span className="ap-text-[#8A6A00] ap-text-sm ap-font-extrabold ap-mb-0.5">
-                  / mes
+                  {course.purchase ? "precio total" : "/ mes"}
                 </span>
 
                 {discount.hasDiscount && (

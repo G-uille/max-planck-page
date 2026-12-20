@@ -1,3 +1,4 @@
+import PurchaseCheckout from "../../../components/courses/PurchaseCheckout";
 import * as React from "react";
 import useDisplay from "../../../hooks/use-display";
 import { useParams } from "react-router-dom";
@@ -74,6 +75,7 @@ const CheckoutPage = () => {
     telefono: false,
   });
 
+  const [acceptSms, setAcceptSms] = React.useState(false);
   const [acceptWhatsapp, setAcceptWhatsapp] = React.useState(false);
   const [success, setSuccess] = React.useState(false);
   const [inscriptionId, setInscriptionId] = React.useState<number | null>(null);
@@ -120,6 +122,7 @@ const CheckoutPage = () => {
         courseId: courseIdToSend,
         dueDate: dayjs().add(1, "month").format("YYYY-MM-DD"),
         whatsappOptIn: acceptWhatsapp,
+        smsOptIn: acceptSms,
       });
 
       if (response?.status === 201 || response?.response?.status === 201) {
@@ -175,6 +178,8 @@ const CheckoutPage = () => {
       </div>
     );
   }
+
+  if (course.purchase) return <PurchaseCheckout key={course.slug} course={course} />;
 
   if (!isCourseEnrollmentEnabled(course)) {
     return (
@@ -430,6 +435,23 @@ const CheckoutPage = () => {
               </span>
             </label>
 
+            <label className="ap-flex ap-items-start ap-gap-2">
+              <Checkbox
+                checked={acceptSms}
+                onChange={(e) => setAcceptSms(e.target.checked)}
+                sx={{
+                  color: "#8A6A00",
+                  padding: "0",
+                  marginTop: "2px",
+                  "&.Mui-checked": { color: "#8A6A00" },
+                }}
+              />
+
+              <span className="ap-text-sm ap-text-[#3C362B] ap-leading-5">
+                Acepto recibir SMS de Max Planck sobre vencimientos y confirmaciones de pagos en el número indicado. Puedo solicitar la baja escribiendo a hola@stackparaguay.com. Pueden aplicarse cargos de mi operador.
+              </span>
+            </label>
+
             <Button
               fullWidth
               type="button"
@@ -558,6 +580,23 @@ const CheckoutPage = () => {
 
               <span className="ap-text-xs ap-text-[#3C362B] ap-leading-4">
                 Acepto recibir notificaciones por WhatsApp.
+              </span>
+            </label>
+
+            <label className="ap-flex ap-items-start ap-gap-2 ap-mb-3">
+              <Checkbox
+                checked={acceptSms}
+                onChange={(e) => setAcceptSms(e.target.checked)}
+                sx={{
+                  color: "#8A6A00",
+                  padding: "0",
+                  marginTop: "2px",
+                  "&.Mui-checked": { color: "#8A6A00" },
+                }}
+              />
+
+              <span className="ap-text-xs ap-text-[#3C362B] ap-leading-4">
+                Acepto recibir SMS de Max Planck sobre vencimientos y confirmaciones de pagos. Puedo solicitar la baja en hola@stackparaguay.com. Pueden aplicarse cargos de mi operador.
               </span>
             </label>
 

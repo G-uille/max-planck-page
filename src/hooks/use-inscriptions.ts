@@ -23,6 +23,7 @@ const useInscriptions = () => {
           courseId: inscriptionData.courseId,
           dueDate: inscriptionData.dueDate,
           phone: inscriptionData.phone,
+          smsOptIn: inscriptionData.smsOptIn,
           whatsappOptIn: inscriptionData.whatsappOptIn,
         },
       });

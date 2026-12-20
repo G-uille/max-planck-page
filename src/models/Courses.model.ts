@@ -11,6 +11,7 @@ export type ModalityRow = {
 };
 
 export interface Course {
+  purchase?: { total: number; maxPayments: number; deposit: number; instructions: string };
   slug: string;
   inscriptionEnabled: boolean;
   inscriptionExpired: boolean;

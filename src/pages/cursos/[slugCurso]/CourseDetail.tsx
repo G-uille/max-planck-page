@@ -332,7 +332,7 @@ const EnrollmentAside = ({ course }: { course: any }) => {
         ) : (
           <div className="ap-w-full ap-h-full ap-bg-[radial-gradient(circle_at_top_left,#FFC730_0%,#1B1B1B_42%,#111111_100%)]" />
         )}
-        {discount.hasDiscount && (
+        {!course.purchase && discount.hasDiscount && (
           <div className="ap-absolute ap-top-3 ap-right-3 ap-rounded-full ap-bg-[#FFC730] ap-px-4 ap-py-2 ap-text-xs ap-font-extrabold ap-text-[#111111] ap-shadow-lg">
             {discount.label}
           </div>
@@ -342,7 +342,7 @@ const EnrollmentAside = ({ course }: { course: any }) => {
       <div className="ap-p-5">
         <div className="ap-flex ap-items-center ap-justify-between ap-gap-3">
           <span className="ap-bg-[#FFF1B8] ap-text-[#8A6A00] ap-border ap-border-[#FFE27A] ap-text-xs ap-font-extrabold ap-rounded-full ap-px-3 ap-py-1">
-            Inscripción 2026
+            {course.purchase ? "Compra de curso" : "Inscripción 2026"}
           </span>
 
           <span className="ap-text-xs ap-font-bold ap-text-[#7C745F]">
@@ -353,7 +353,7 @@ const EnrollmentAside = ({ course }: { course: any }) => {
         <div className="ap-mt-4">
           {item.price > 0 ? (
             <div className="ap-flex ap-flex-col ap-gap-2">
-              {discount.hasDiscount && (
+              {!course.purchase && discount.hasDiscount && (
                 <div className="ap-inline-flex ap-w-fit ap-items-center ap-gap-2 ap-rounded-full ap-bg-[#FFF1B8] ap-border ap-border-[#FFE27A] ap-px-3 ap-py-1">
                   <span className="ap-text-xs ap-font-extrabold ap-text-[#8A6A00]">
                     {discount.text}
@@ -364,7 +364,7 @@ const EnrollmentAside = ({ course }: { course: any }) => {
                 </div>
               )}
 
-              {discount.hasDiscount && (
+              {!course.purchase && discount.hasDiscount && (
                 <div className="ap-flex ap-items-center ap-gap-2">
                   <span className="ap-text-sm ap-font-semibold ap-text-[#8D8573]">
                     Antes
@@ -381,11 +381,11 @@ const EnrollmentAside = ({ course }: { course: any }) => {
                 </strong>
 
                 <span className="ap-text-[#8A6A00] ap-font-bold ap-mb-1">
-                  / mes
+                  {course.purchase ? "precio total" : "/ mes"}
                 </span>
               </div>
 
-              {discount.hasDiscount && (
+              {!course.purchase && discount.hasDiscount && (
                 <div className="ap-rounded-xl ap-bg-[#E7F8D8] ap-border ap-border-[#B8E986] ap-px-3 ap-py-2">
                   <p className="ap-text-xs ap-font-bold ap-text-[#245A16]">
                     Ahorrás {formatGs(discount.discountAmount)} por mes.
@@ -412,12 +412,12 @@ const EnrollmentAside = ({ course }: { course: any }) => {
         </div>
 
         <p className="ap-text-sm ap-text-[#5D574A] ap-mt-2">
-          Matrícula:{" "}
+          {course.purchase ? "Acceso completo desde el primer pago confirmado." : <>Matrícula:{" "}
           <strong className="ap-text-[#111111]">
             {Number(course.matricula ?? 0) === 0
               ? "Sin matrícula"
               : formatGs(course.matricula)}
-          </strong>
+          </strong></>}
         </p>
 
         {isCourseEnrollmentEnabled(course) ? (
@@ -752,7 +752,7 @@ const MobileEnrollmentBar = ({ course }: { course: any }) => {
             {item.title}
           </span>
 
-          {discount.hasDiscount && (
+          {!course.purchase && discount.hasDiscount && (
             <div className="ap-mt-1 ap-flex ap-flex-wrap ap-items-center ap-gap-2">
               <span className="ap-rounded-full ap-bg-[#FFC730] ap-px-2 ap-py-0.5 ap-text-[10px] ap-font-extrabold ap-text-[#111111]">
                 {discount.label}
@@ -764,7 +764,7 @@ const MobileEnrollmentBar = ({ course }: { course: any }) => {
             </div>
           )}
 
-          {discount.hasDiscount && (
+          {!course.purchase && discount.hasDiscount && (
             <span className="ap-mt-1 ap-block ap-text-[11px] ap-font-bold ap-text-[#245A16]">
               Ahorrás {formatGs(discount.discountAmount)} por mes
             </span>
@@ -778,13 +778,13 @@ const MobileEnrollmentBar = ({ course }: { course: any }) => {
 
           {item.price > 0 && (
             <span className="ap-block ap-text-[11px] ap-font-bold ap-text-[#8D8573]">
-              / mes
+              {course.purchase ? "precio total" : "/ mes"}
             </span>
           )}
         </div>
       </div>
 
-      {discount.hasDiscount && discount.until && (
+      {!course.purchase && discount.hasDiscount && discount.until && (
         <div className="ap-mb-3 ap-rounded-xl ap-border ap-border-[#B8E986] ap-bg-[#E7F8D8] ap-px-3 ap-py-2">
           <p className="ap-text-[11px] ap-font-bold ap-text-[#245A16]">
             {discount.text} · {discount.until}
