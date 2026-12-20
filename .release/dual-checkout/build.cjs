@@ -81,8 +81,28 @@ async function build() {
     ["Acepto recibir por WhatsApp confirmaciones e información relacionada con mi inscripción, horarios y materiales.",consent],
     ["Acepto recibir información por WhatsApp.",consent],
   ]) { at(from); bundle=bundle.replace(from,to); }
-  // Preserve the original card and checkout expressions. Add links as siblings
-  // of the existing price block, and before the contact link on the detail page.
+  // Drop the price summaries while keeping each existing navigation action.
+  function replaceBetween(start, end, replacement) {
+    const from = at(start);
+    const to = at(end);
+    assert.ok(to > from);
+    bundle = bundle.slice(0, from) + replacement + bundle.slice(to);
+  }
+  replaceBetween(
+    'p.jsxs("div",{children:[p.jsx("span",{className:"ap-text-xs ap-text-black/45",children:"Inversión"})',
+    'p.jsx(It,{to:`/cursos/${o.slug}`',
+    "",
+  );
+  replaceBetween(
+    't.price>0?p.jsxs("div",{children:[r.hasDiscount',
+    'p.jsx(It,{to:`/cursos/${t.slug}`,className:"ap-mt-5',
+    "",
+  );
+  replaceBetween(
+    'n.hasDiscount&&p.jsxs("div",{className:"ap-mt-4 ap-flex ap-items-center ap-gap-2"',
+    'uu(e)?p.jsx(It,{to:`/checkout/${t.slug}`',
+    'p.jsx("p",{className:"ap-mt-3 ap-text-sm ap-leading-5 ap-text-black/60",children:uu(e)||e.purchase?"Vas a ver el importe antes de confirmar el pago.":"Consultá las opciones de pago para este curso."}),',
+  );
   function addCardLinks(anchor, course) {
     const pos = at(anchor);
     const parsed = acorn.parseExpressionAt(bundle, pos, {
