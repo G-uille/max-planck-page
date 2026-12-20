@@ -1,3 +1,4 @@
+import PurchasePage from "../pages/cursos/[slugCurso]/PurchasePage";
 import { Navigate, Route, Routes } from "react-router-dom";
 import React from "react";
 import Store from "../pages/store/Store";
@@ -17,6 +18,8 @@ const AppRouter: React.FC = () => {
         {/* Cursos */}
         <Route path="/cursos" element={<CoursesPage />} />
         <Route path="/cursos/:slugCurso" element={<CourseDetailPage />} />
+
+        <Route path="/comprar/:slugCurso" element={<PurchasePage />} />
 
         {/* Fallback */}
         <Route path="*" element={<Navigate to="/" replace />} />

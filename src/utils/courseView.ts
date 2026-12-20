@@ -343,7 +343,7 @@ export const getCourseFaqs = (course: any) => {
 };
 
 export const isCourseEnrollmentEnabled = (course: any): boolean => {
-  return Boolean(course?.purchase) || course?.inscriptionEnabled === true;
+  return course?.inscriptionEnabled === true;
 };
 
 export const getEnrollmentDisabledMessage = (course: any): string => {
@@ -354,7 +354,6 @@ export const getEnrollmentDisabledMessage = (course: any): string => {
 };
 
 export const getEnrollmentButtonLabel = (course: any): string => {
-  if (course?.purchase) return "Comprar curso";
   if (isCourseEnrollmentEnabled(course)) return "Iniciar inscripción";
 
   return course?.inscriptionDisabledLabel ?? "Inscripción no habilitada";

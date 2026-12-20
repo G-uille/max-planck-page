@@ -1,13 +1,6 @@
 import React, { useEffect, useState } from "react";
-import {
-  Alert,
-  Button,
-  MenuItem,
-  Paper,
-  Stack,
-  TextField,
-  Typography,
-} from "@mui/material";
+import { Link } from "react-router-dom";
+import "./course-options.css";
 import { global } from "../../config/global";
 import type { Course } from "../../models/Courses.model";
 import { numberFormatGuaranies as gs } from "../../utils/numberFormat";
@@ -71,93 +64,88 @@ export default function PurchaseCheckout({ course }: { course: Course }) {
       setBusy(false);
     }
   }
+  const back = (
+    <Link to={"/cursos/" + encodeURIComponent(course.slug)}>
+      ← Volver al curso
+    </Link>
+  );
+  if (done)
+    return (
+      <main className="mp-purchase-form">
+        {back}
+        <h1>Recibimos tu solicitud de compra #{done}</h1>
+        <p>
+          Cuando confirmemos tu primer pago te enviaremos por correo el acceso a{" "}
+          {course.titulo}.
+        </p>
+      </main>
+    );
   return (
-    <Paper sx={{ maxWidth: 640, mx: "auto", my: 4, p: { xs: 3, md: 5 } }}>
-      {done ? (
-        <Stack spacing={2}>
-          <Typography variant="h5">
-            Recibimos tu solicitud de compra #{done}
-          </Typography>
-          <p>
-            Cuando confirmemos tu primer pago te enviaremos por correo el acceso
-            a {course.titulo}.
-          </p>
-        </Stack>
-      ) : (
-        <Stack component="form" onSubmit={submit} spacing={2}>
-          <Typography variant="h4">Comprar {course.titulo}</Typography>
-          <Typography>
-            El primer pago confirmado habilita todos los materiales del curso.
-          </Typography>
-          <TextField
-            select
-            label="Plan de pago"
-            value={count}
-            disabled={busy}
-            onChange={(e) => {
-              setQuote(null);
-              setCount(Number(e.target.value));
-            }}
-          >
-            {Array.from({ length: course.purchase!.maxPayments }, (_, i) => (
-              <MenuItem key={i} value={i + 1}>
-                {i ? i + 1 + " pagos" : "Al contado"}
-              </MenuItem>
-            ))}
-          </TextField>
-          {quote && (
-            <>
-              <Typography variant="h6">
-                Precio total · {gs(quote.terms.total)}
-              </Typography>
-              <strong>Pagás hoy {gs(quote.schedule[0].amount)}</strong>
-              <span>
-                Saldo después del primer pago ·{" "}
-                {gs(quote.terms.total - quote.schedule[0].amount)}
-              </span>
-              {quote.schedule.slice(1).map((r) => (
-                <div key={r.due}>
-                  {r.due} · {gs(r.amount)}
-                </div>
-              ))}
-              <Typography sx={{ whiteSpace: "pre-line" }}>
-                {quote.terms.instructions}
-              </Typography>
-            </>
+    <form className="mp-purchase-form" onSubmit={submit}>
+      {back}
+      <h1>Comprar curso completo · {course.titulo}</h1>
+      <p>El primer pago confirmado habilita todos los materiales del curso.</p>
+      <label>
+        Plan de pago
+        <select
+          value={count}
+          disabled={busy}
+          onChange={(e) => {
+            setQuote(null);
+            setError("");
+            setCount(Number(e.target.value));
+          }}
+        >
+          {Array.from({ length: course.purchase!.maxPayments }, (_, i) => (
+            <option key={i} value={i + 1}>
+              {i ? i + 1 + " pagos" : "Al contado"}
+            </option>
+          ))}
+        </select>
+      </label>
+      {quote && (
+        <div className="mp-purchase-summary">
+          <strong>Precio total · {gs(quote.terms.total)}</strong>
+          <strong>Pagás hoy {gs(quote.schedule[0].amount)}</strong>
+          <span>
+            Saldo después del primer pago ·{" "}
+            {gs(quote.terms.total - quote.schedule[0].amount)}
+          </span>
+          {quote.schedule.slice(1).map((r) => (
+            <span key={r.due}>
+              {r.due} · {gs(r.amount)}
+            </span>
+          ))}
+          {quote.terms.instructions && (
+            <p style={{ whiteSpace: "pre-line" }}>{quote.terms.instructions}</p>
           )}
-          <TextField
-            name="first"
-            label="Nombre"
-            inputProps={{ maxLength: 100 }}
-            required
-          />
-          <TextField
-            name="last"
-            label="Apellido"
-            inputProps={{ maxLength: 100 }}
-            required
-          />
-          <TextField
-            name="email"
-            label="Correo para acceder al aula"
-            type="email"
-            required
-          />
-          <label>
-            Comprobante (PDF, JPG o PNG, hasta 4 MB)
-            <input
-              required
-              name="proof"
-              type="file"
-              accept="application/pdf,image/jpeg,image/png"
-            />
-          </label>
-          {error && <Alert severity="error">{error}</Alert>}
-          <Button variant="contained" type="submit" disabled={!quote || busy}>
-            {busy ? "Enviando…" : "Enviar solicitud de compra"}
-          </Button>
-        </Stack>
+        </div>
       )}
-    </Paper>
+      <label>
+        Nombre
+        <input name="first" maxLength={100} required />
+      </label>
+      <label>
+        Apellido
+        <input name="last" maxLength={100} required />
+      </label>
+      <label>
+        Correo para acceder al aula
+        <input name="email" type="email" required />
+      </label>
+      <label>
+        Comprobante (PDF, JPG o PNG, hasta 4 MB)
+        <input
+          name="proof"
+          type="file"
+          required
+          accept="application/pdf,image/jpeg,image/png"
+        />
+      </label>
+      {error && <p role="alert">{error}</p>}
+      <button type="submit" disabled={!quote || busy}>
+        {busy ? "Enviando…" : "Enviar solicitud de compra"}
+      </button>
+    </form>
   );
 }

@@ -1,3 +1,4 @@
+import CourseOptions from "./CourseOptions";
 import * as React from "react";
 import { useNavigate } from "react-router-dom";
 import useDisplay from "../../hooks/use-display";
@@ -59,16 +60,16 @@ const CourseCard = ({ course }) => {
           <MiniChip>{course.nivel}</MiniChip>
         </div>
 
-        <div className="ap-mt-2">
+        {course.purchase ? <CourseOptions course={course} /> : <div className="ap-mt-2">
           <strong className="ap-text-xl ap-text-[#FFC62D]">
-            {numberFormatGuaranies(course.precio)} {course.purchase ? "precio total" : "/ mes"}
+            {numberFormatGuaranies(course.precio)} / mes
           </strong>
-          {!course.purchase && course.precioOriginal && (
+          {course.precioOriginal && (
             <span className="ap-ml-2 ap-line-through ap-text-sm ap-text-gray-400">
               {numberFormatGuaranies(course.precioOriginal)}
             </span>
           )}
-        </div>
+        </div>}
 
         {/* Botón pegado abajo sin dejar huecos */}
         <div className="ap-mt-auto ap-pt-3">

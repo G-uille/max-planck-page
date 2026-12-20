@@ -1,4 +1,3 @@
-import PurchaseCheckout from "../../../components/courses/PurchaseCheckout";
 import * as React from "react";
 import useDisplay from "../../../hooks/use-display";
 import { useParams } from "react-router-dom";
@@ -179,7 +178,6 @@ const CheckoutPage = () => {
     );
   }
 
-  if (course.purchase) return <PurchaseCheckout key={course.slug} course={course} />;
 
   if (!isCourseEnrollmentEnabled(course)) {
     return (

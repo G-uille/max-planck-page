@@ -232,7 +232,7 @@ const CourseMenu = ({ course }) => {
                   {numberFormatGuaranies(course.precio)}
                 </strong>
 
-                {!course.purchase && course.precioOriginal && (
+                {course.precioOriginal && (
                   <span className="ap-line-through ap-text-gray-500">
                     {numberFormatGuaranies(course.precioOriginal)}
                   </span>
@@ -254,7 +254,7 @@ const CourseMenu = ({ course }) => {
 
               <Button
                 fullWidth
-                disabled={!course.purchase && !course.inscriptionEnabled}
+                disabled={!course.inscriptionEnabled}
                 onClick={() => navigate(`/checkout/${course.slug}`)}
                 sx={{
                   backgroundColor: "#FFC62D",
@@ -277,7 +277,7 @@ const CourseMenu = ({ course }) => {
                   },
                 }}
               >
-                {course.purchase ? "Comprar curso" : course.inscriptionEnabled
+                {course.inscriptionEnabled
                   ? "Inscribirme"
                   : "Inscripciones cerradas"}
                 <ArrowForward sx={{ marginLeft: 1, fontSize: "20px" }} />

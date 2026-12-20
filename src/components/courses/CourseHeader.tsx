@@ -156,10 +156,10 @@ const CoursePurchaseCard = ({ course }) => {
             </strong>
 
             <span className="ap-text-[#8A6A00] ap-font-bold ap-mb-1">
-              {course.purchase ? "precio total" : "/ mes"}
+              / mes
             </span>
 
-            {!course.purchase && course.precioOriginal > 0 && (
+            {course.precioOriginal > 0 && (
               <span className="ap-text-gray-400 ap-line-through ap-mb-1">
                 {numberFormatGuaranies(course.precioOriginal)}
               </span>
@@ -188,7 +188,7 @@ const CoursePurchaseCard = ({ course }) => {
 
         <Button
           fullWidth
-          disabled={!course.purchase && !course.inscriptionEnabled}
+          disabled={!course.inscriptionEnabled}
           onClick={() => navigate(`/checkout/${course.slug}`)}
           variant="contained"
           sx={{
@@ -214,7 +214,7 @@ const CoursePurchaseCard = ({ course }) => {
             },
           }}
         >
-          {course.purchase ? "Comprar curso" : course.inscriptionEnabled ? "Inscribirme" : "Inscripciones cerradas"}
+          {course.inscriptionEnabled ? "Inscribirme" : "Inscripciones cerradas"}
           <ArrowForward sx={{ marginLeft: 1, fontSize: "20px" }} />
         </Button>
 
