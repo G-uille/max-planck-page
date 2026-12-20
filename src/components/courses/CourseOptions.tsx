@@ -11,37 +11,24 @@ export default function CourseOptions({
   details?: boolean;
 }) {
   const slug = encodeURIComponent(course.slug);
-  const fee = Number(course.matricula || 0);
-  const purchase = course.purchase;
   return (
     <div className="mp-course-options">
-      <div className="mp-course-option">
-        <strong>Inscripción al curso</strong>
-        <span>
-          {gs(Number(course.precio || 0))} por mes ·{" "}
-          {fee ? "Matrícula " + gs(fee) : "Sin matrícula"}
-        </span>
-        {course.inscriptionEnabled ? (
-          <Link className="mp-offer-action" to={"/checkout/" + slug}>
-            Inscribirme al curso
-          </Link>
-        ) : (
-          <span>Inscripción no habilitada</span>
-        )}
-      </div>
-      {purchase && (
-        <div className="mp-course-option">
-          <strong>Compra del curso completo</strong>
-          <span>
-            {gs(purchase.total)} en total ·{" "}
-            {purchase.maxPayments > 1
-              ? "Al contado o hasta " + purchase.maxPayments + " pagos"
-              : "Al contado"}
-          </span>
-          <Link className="mp-offer-action mp-buy" to={"/comprar/" + slug}>
-            Comprar curso completo
-          </Link>
-        </div>
+      {course.inscriptionEnabled ? (
+        <Link className="mp-offer-action" to={"/checkout/" + slug}>
+          <span>Inscribirme al curso</span>
+          <span>{gs(Number(course.precio || 0))}/mes</span>
+        </Link>
+      ) : (
+        <span>Inscripción no habilitada</span>
+      )}
+      {course.purchase && (
+        <Link className="mp-offer-action mp-buy" to={"/comprar/" + slug}>
+          <span>Comprar curso completo</span>
+          <span>{gs(course.purchase.total)} total</span>
+        </Link>
+      )}
+      {Number(course.matricula) > 0 && (
+        <small>Matrícula: {gs(Number(course.matricula))}</small>
       )}
       {details && (
         <Link className="mp-program-link" to={"/cursos/" + slug}>

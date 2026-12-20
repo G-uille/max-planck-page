@@ -19,12 +19,13 @@ const AppRouter: React.FC = () => {
         <Route path="/cursos" element={<CoursesPage />} />
         <Route path="/cursos/:slugCurso" element={<CourseDetailPage />} />
 
-        <Route path="/comprar/:slugCurso" element={<PurchasePage />} />
-
         {/* Fallback */}
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
       {/* Checkout */}
+      <Route element={<CheckoutLayout />}>
+        <Route path="/comprar/:slugCurso" element={<PurchasePage />} />
+      </Route>
       <Route path="/checkout" element={<CheckoutLayout />}>
         <Route path=":slugCurso" element={<CheckoutPage />} />
       </Route>

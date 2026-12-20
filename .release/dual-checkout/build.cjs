@@ -20,6 +20,7 @@ async function build() {
     absWorkingDir: root,
     stdin: {
       contents: `export { default as Options } from "./src/components/courses/CourseOptions";
+      export { CheckoutFrame as Frame, CheckoutAction as Action } from "./src/components/courses/CheckoutFrame";
       export { default as Page } from "./src/pages/cursos/[slugCurso]/PurchasePage";`,
       resolveDir: root,
     },
@@ -40,13 +41,15 @@ async function build() {
             "react/jsx-runtime":
               "export const jsx=p.jsx,jsxs=p.jsxs,Fragment=p.Fragment;",
             "react-router-dom": "export const Link=It,useParams=US;",
+            material: "export const Button=xu,CircularProgress=GC;",
+            MUIInput: "export default Ks;",
             "use-public-courses": "export default fl;",
             global: "export const global=jg;",
           };
           build.onResolve(
             {
               filter:
-                /^(react|react\/jsx-runtime|react-router-dom)$|\/use-public-courses$|\/config\/global$/,
+                /^(react|react\/jsx-runtime|react-router-dom)$|\/use-public-courses$|\/config\/global$|@mui\/material$|\/common\/MUIInput$/,
             },
             (args) => ({
               path:
@@ -120,12 +123,51 @@ async function build() {
     false,
     true,
   );
-  const route = 'p.jsx(xr,{path:"/certificados"';
+  // Reuse the published inscription form, summary and mobile consent controls
+  // inside the same checkout frame as purchases. Keep their existing handlers.
+  const frameStart = at(
+    'p.jsxs("div",{className:"ap-min-h-screen ap-bg-[#F7F1E5] ap-px-5 ap-pb-44',
+  );
+  const original = acorn.parseExpressionAt(bundle, frameStart, {
+    ecmaVersion: "latest",
+  });
+  const children = (node) =>
+    node.arguments[1].properties.find((prop) => prop.key.name === "children")
+      .value;
+  const rootNodes = children(original).elements;
+  const desktop = children(children(rootNodes[0]).elements[1]).elements;
+  const fields = children(desktop[0]);
+  const summary = children(desktop[1]).elements[0];
+  const mobileConsent = children(rootNodes[1]).elements[1];
+  const slice = (node) => bundle.slice(node.start, node.end);
+  assert.ok(
+    slice(fields).includes('label:"Nombres *"') &&
+      slice(summary).startsWith("p.jsx(bB,") &&
+      slice(mobileConsent).includes("WhatsApp"),
+  );
+  const frame =
+    'p.jsx(mpDual.Frame,{slug:s.slug,heading:"Completá tu inscripción",courseTitle:s.title,amount:yi(u),fields:' +
+    slice(fields) +
+    ",summary:" +
+    slice(summary) +
+    ",action:p.jsx(mpDual.Action,{valid:!!N,loading:i,onClick:D}),mobileExtra:" +
+    slice(mobileConsent) +
+    ",feedback:" +
+    slice(rootNodes[2]) +
+    "})";
+  bundle = bundle.slice(0, original.start) + frame + bundle.slice(original.end);
+  const route = 'p.jsx(xr,{path:"/checkout"';
   const pos = at(route);
   bundle =
     bundle.slice(0, pos) +
-    'p.jsx(xr,{path:"/comprar/:slugCurso",element:p.jsx(mpDual.Page,{})}),' +
+    'p.jsx(xr,{element:p.jsx(wB,{}),children:p.jsx(xr,{path:"/comprar/:slugCurso",element:p.jsx(mpDual.Page,{})})}),' +
     bundle.slice(pos);
+  const header = 'children:"Inscripción segura"';
+  at(header);
+  bundle = bundle.replace(
+    header,
+    'children:location.pathname.startsWith("/comprar/")?"Compra segura":"Inscripción segura"',
+  );
   const router = at("const EB=()=>");
   bundle =
     bundle.slice(0, router) +
