@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { Checkbox } from "@mui/material";
 import { Link } from "react-router-dom";
 import MUIInput from "../common/MUIInput";
 import { CheckoutFrame, CheckoutAction } from "./CheckoutFrame";
@@ -14,12 +15,14 @@ type Quote = {
 
 export default function PurchaseCheckout({ course }: { course: Course }) {
   const endpoint = global.url + "/public-purchases/" + course.backendCourseId;
-  const [student, setStudent] = useState({ first: "", last: "", email: "" });
+  const [student, setStudent] = useState({ first: "", last: "", email: "", phone: "" });
   const [valid, setValid] = useState({
     first: false,
     last: false,
     email: false,
+    phone: false,
   });
+  const [notifications, setNotifications] = useState(false);
   const [proof, setProof] = useState<File | null>(null);
   const [count, setCount] = useState(1);
   const [quote, setQuote] = useState<Quote | null>(null);
@@ -54,6 +57,8 @@ export default function PurchaseCheckout({ course }: { course: Course }) {
     data.set("first", student.first.trim());
     data.set("last", student.last.trim());
     data.set("email", student.email.trim());
+    data.set("phone", student.phone.trim());
+    data.set("notificationOptIn", String(notifications));
     data.set("proof", proof);
     data.set("requestId", requestId);
     data.set("quote", JSON.stringify(quote));
@@ -182,6 +187,7 @@ export default function PurchaseCheckout({ course }: { course: Course }) {
             {field("first", "Nombres *", "isAlphabet")}
             {field("last", "Apellidos *", "isAlphabet")}
             {field("email", "Correo electrónico *", "email")}
+            {field("phone", "Teléfono *", "phoneNumber")}
           </div>
           <div className="ap-my-9 ap-h-px ap-bg-black/10" />
           <h2 className={headingClass}>Pago</h2>
@@ -241,6 +247,10 @@ export default function PurchaseCheckout({ course }: { course: Course }) {
               {quote.terms.instructions}
             </p>
           )}
+          <label className="ap-mt-8 ap-flex ap-items-start ap-gap-3 ap-rounded-2xl ap-bg-[#F7F1E5] ap-p-4">
+            <Checkbox checked={notifications} onChange={e=>setNotifications(e.target.checked)} sx={{p:0,color:"#8A6A00","&.Mui-checked":{color:"#8A6A00"}}}/>
+            <span className="ap-text-xs ap-leading-5 ap-text-black/60">Acepto recibir notificaciones sobre mi curso por WhatsApp y SMS.</span>
+          </label>
           {error && <p role="alert">{error}</p>}
           <div className="ap-mt-6 lg:ap-hidden">{summary}</div>
         </>

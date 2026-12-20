@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import type { Course } from "../../models/Courses.model";
-import { numberFormatGuaranies as gs } from "../../utils/numberFormat";
+import "./course-options.css";
 
 export default function CourseOptions({
   course,
@@ -11,14 +11,14 @@ export default function CourseOptions({
 }) {
   if (!course.purchase) return null;
   const slug = encodeURIComponent(course.slug);
-  const buy = "Comprar curso completo · " + gs(course.purchase.total);
+  const buy = "Comprar curso completo";
   if (!card) {
     return (
       <Link
         to={"/comprar/" + slug}
-        className="ap-mt-3 ap-flex ap-justify-center ap-rounded-full ap-border ap-border-black/10 ap-px-5 ap-py-3 ap-text-sm ap-font-medium ap-text-black ap-no-underline"
+        className="mp-buy-course ap-mt-3"
       >
-        Comprar curso completo · {gs(course.purchase.total)}
+        {buy}
       </Link>
     );
   }
@@ -29,7 +29,7 @@ export default function CourseOptions({
           Inscribirme
         </Link>
       )}
-      <Link className="ap-text-black ap-font-medium" to={"/comprar/" + slug}>
+      <Link className="mp-buy-course" to={"/comprar/" + slug}>
         {buy}
       </Link>
     </div>

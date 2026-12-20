@@ -74,8 +74,7 @@ const CheckoutPage = () => {
     telefono: false,
   });
 
-  const [acceptSms, setAcceptSms] = React.useState(false);
-  const [acceptWhatsapp, setAcceptWhatsapp] = React.useState(false);
+  const [notificationOptIn, setNotificationOptIn] = React.useState(false);
   const [success, setSuccess] = React.useState(false);
   const [inscriptionId, setInscriptionId] = React.useState<number | null>(null);
 
@@ -91,8 +90,7 @@ const CheckoutPage = () => {
     Object.values(errors).every((e) => e === false) &&
     Object.values(form).every(
       (v) => typeof v === "string" && v.trim() !== "",
-    ) &&
-    acceptWhatsapp;
+    );
 
   const inputBase =
     "ap-w-full ap-bg-[#FFFDF7] ap-border ap-border-[#DED4BB] ap-rounded-xl ap-px-4 ap-py-3 ap-text-sm ap-text-[#111111] focus:ap-outline-none focus:ap-border-[#FFC730]";
@@ -120,8 +118,8 @@ const CheckoutPage = () => {
         phone: form.telefono,
         courseId: courseIdToSend,
         dueDate: dayjs().add(1, "month").format("YYYY-MM-DD"),
-        whatsappOptIn: acceptWhatsapp,
-        smsOptIn: acceptSms,
+        whatsappOptIn: notificationOptIn,
+        smsOptIn: notificationOptIn,
       });
 
       if (response?.status === 201 || response?.response?.status === 201) {
@@ -404,21 +402,12 @@ const CheckoutPage = () => {
               </span>
             </div>
 
-            <div className="ap-bg-[#FFF8D6] ap-text-[#3C362B] ap-border ap-border-[#FFE27A] ap-rounded-2xl ap-p-4">
-              <p className="ap-text-sm ap-font-extrabold ap-text-[#8A6A00]">
-                Importante
-              </p>
 
-              <p className="ap-text-xs ap-leading-5 ap-mt-1">
-                Para completar la inscripción debe aceptar recibir
-                notificaciones vía WhatsApp.
-              </p>
-            </div>
 
             <label className="ap-flex ap-items-start ap-gap-2">
               <Checkbox
-                checked={acceptWhatsapp}
-                onChange={(e) => setAcceptWhatsapp(e.target.checked)}
+                checked={notificationOptIn}
+                onChange={(e) => setNotificationOptIn(e.target.checked)}
                 sx={{
                   color: "#8A6A00",
                   padding: "0",
@@ -428,27 +417,10 @@ const CheckoutPage = () => {
               />
 
               <span className="ap-text-sm ap-text-[#3C362B] ap-leading-5">
-                Acepto recibir notificaciones por WhatsApp sobre mi inscripción,
-                horarios y materiales.
+                Acepto recibir notificaciones sobre mi curso por WhatsApp y SMS.
               </span>
             </label>
 
-            <label className="ap-flex ap-items-start ap-gap-2">
-              <Checkbox
-                checked={acceptSms}
-                onChange={(e) => setAcceptSms(e.target.checked)}
-                sx={{
-                  color: "#8A6A00",
-                  padding: "0",
-                  marginTop: "2px",
-                  "&.Mui-checked": { color: "#8A6A00" },
-                }}
-              />
-
-              <span className="ap-text-sm ap-text-[#3C362B] ap-leading-5">
-                Acepto recibir SMS de Max Planck sobre vencimientos y confirmaciones de pagos en el número indicado. Puedo solicitar la baja escribiendo a hola@stackparaguay.com. Pueden aplicarse cargos de mi operador.
-              </span>
-            </label>
 
             <Button
               fullWidth
@@ -489,8 +461,7 @@ const CheckoutPage = () => {
 
             {!isFormValid && (
               <span className="ap-text-xs ap-text-[#6D6658]">
-                Complete todos los campos obligatorios y acepte el envío por
-                WhatsApp.
+                Completá los campos obligatorios.
               </span>
             )}
           </aside>
@@ -566,8 +537,8 @@ const CheckoutPage = () => {
 
             <label className="ap-flex ap-items-start ap-gap-2 ap-mb-3">
               <Checkbox
-                checked={acceptWhatsapp}
-                onChange={(e) => setAcceptWhatsapp(e.target.checked)}
+                checked={notificationOptIn}
+                onChange={(e) => setNotificationOptIn(e.target.checked)}
                 sx={{
                   color: "#8A6A00",
                   padding: "0",
@@ -577,26 +548,10 @@ const CheckoutPage = () => {
               />
 
               <span className="ap-text-xs ap-text-[#3C362B] ap-leading-4">
-                Acepto recibir notificaciones por WhatsApp.
+                Acepto recibir notificaciones sobre mi curso por WhatsApp y SMS.
               </span>
             </label>
 
-            <label className="ap-flex ap-items-start ap-gap-2 ap-mb-3">
-              <Checkbox
-                checked={acceptSms}
-                onChange={(e) => setAcceptSms(e.target.checked)}
-                sx={{
-                  color: "#8A6A00",
-                  padding: "0",
-                  marginTop: "2px",
-                  "&.Mui-checked": { color: "#8A6A00" },
-                }}
-              />
-
-              <span className="ap-text-xs ap-text-[#3C362B] ap-leading-4">
-                Acepto recibir SMS de Max Planck sobre vencimientos y confirmaciones de pagos. Puedo solicitar la baja en hola@stackparaguay.com. Pueden aplicarse cargos de mi operador.
-              </span>
-            </label>
 
             <Button
               fullWidth

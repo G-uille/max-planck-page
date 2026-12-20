@@ -41,7 +41,7 @@ async function build() {
             "react/jsx-runtime":
               "export const jsx=p.jsx,jsxs=p.jsxs,Fragment=p.Fragment;",
             "react-router-dom": "export const Link=It,useParams=US;",
-            material: "export const Button=xu,CircularProgress=GC;",
+            material: "export const Button=xu,CircularProgress=GC,Checkbox=Z1;",
             MUIInput: "export default Ks;",
             "use-public-courses": "export default fl;",
             global: "export const global=jg;",
@@ -71,6 +71,16 @@ async function build() {
     assert.equal(bundle.split(anchor).length, 2, anchor);
     return bundle.indexOf(anchor);
   }
+  // The original mobile and desktop enrollment controls share one state.
+  const consent = "Acepto recibir notificaciones sobre mi curso por WhatsApp y SMS.";
+  for (const [from,to] of [
+    ['className:"ap-mt-8 ap-flex ap-items-start ap-gap-3 ap-rounded-2xl ap-bg-[#F7F1E5] ap-p-4"', 'className:"mp-enrollment-contact ap-mt-8 ap-flex ap-items-start ap-gap-3 ap-rounded-2xl ap-bg-[#F7F1E5] ap-p-4"'],
+    ["whatsappOptIn:o.whatsappOptIn}", "whatsappOptIn:o.whatsappOptIn,smsOptIn:o.smsOptIn}"],
+    ["whatsappOptIn:g}", "whatsappOptIn:g,smsOptIn:g}"],
+    ["&&Object.values(v).every(j=>j.trim())&&g,D=", "&&Object.values(v).every(j=>j.trim()),D="],
+    ["Acepto recibir por WhatsApp confirmaciones e información relacionada con mi inscripción, horarios y materiales.",consent],
+    ["Acepto recibir información por WhatsApp.",consent],
+  ]) { at(from); bundle=bundle.replace(from,to); }
   // Preserve the original card and checkout expressions. Add links as siblings
   // of the existing price block, and before the contact link on the detail page.
   function addCardLinks(anchor, course) {
