@@ -321,7 +321,6 @@ const EnrollmentAside = ({ course }: { course: any }) => {
   const whatsappUrl = getCourseWhatsappUrl(course) || WHATSAPP_URL;
   const discount = getDiscountInfo(course, item);
 
-  if (course.purchase) return <aside><CourseOptions course={course} /><a href={whatsappUrl}>Consultar</a></aside>;
   return (
     <aside className="ap-bg-[#FFFDF7] ap-text-[#111111] ap-border ap-border-[#DDD3B8] ap-rounded-2xl ap-overflow-hidden ap-shadow-[0_24px_70px_rgba(0,0,0,0.18)] ap-h-fit lg:ap-sticky lg:ap-top-[105px]">
       <div className="ap-relative ap-h-[165px] ap-bg-[#111111]">
@@ -445,6 +444,7 @@ const EnrollmentAside = ({ course }: { course: any }) => {
           </p>
         )}
 
+        <CourseOptions course={course} />
         <a
           href={whatsappUrl}
           target="_blank"
@@ -746,7 +746,6 @@ const MobileEnrollmentBar = ({ course }: { course: any }) => {
   const item = getCourseView(course);
   const discount = getCourseDiscountInfo(course, item);
 
-  if (course.purchase) return null;
   return (
     <div className="ap-fixed ap-bottom-0 ap-left-0 ap-right-0 ap-z-[100000] ap-bg-[#FFFDF7] ap-border-t ap-border-[#DDD3B8] ap-p-4 ap-shadow-[0_-12px_35px_rgba(70,55,20,0.12)]">
       <div className="ap-flex ap-items-start ap-justify-between ap-gap-3 ap-mb-3">

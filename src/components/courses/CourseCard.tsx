@@ -60,7 +60,7 @@ const CourseCard = ({ course }) => {
           <MiniChip>{course.nivel}</MiniChip>
         </div>
 
-        {course.purchase ? <CourseOptions course={course} /> : <div className="ap-mt-2">
+        <div className="ap-mt-2">
           <strong className="ap-text-xl ap-text-[#FFC62D]">
             {numberFormatGuaranies(course.precio)} / mes
           </strong>
@@ -69,7 +69,7 @@ const CourseCard = ({ course }) => {
               {numberFormatGuaranies(course.precioOriginal)}
             </span>
           )}
-        </div>}
+        </div>
 
         {/* Botón pegado abajo sin dejar huecos */}
         <div className="ap-mt-auto ap-pt-3">
@@ -93,6 +93,7 @@ const CourseCard = ({ course }) => {
             Ver fechas y programa
             <ArrowForward sx={{ marginLeft: 1, fontSize: "20px" }} />
           </Button>
+          <CourseOptions course={course} card />
         </div>
       </div>
     </div>

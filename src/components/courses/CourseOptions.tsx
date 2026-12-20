@@ -1,40 +1,37 @@
 import { Link } from "react-router-dom";
 import type { Course } from "../../models/Courses.model";
 import { numberFormatGuaranies as gs } from "../../utils/numberFormat";
-import "./course-options.css";
 
 export default function CourseOptions({
   course,
-  details = false,
+  card = false,
 }: {
   course: Course;
-  details?: boolean;
+  card?: boolean;
 }) {
+  if (!course.purchase) return null;
   const slug = encodeURIComponent(course.slug);
+  const buy = "Comprar curso completo · " + gs(course.purchase.total);
+  if (!card) {
+    return (
+      <Link
+        to={"/comprar/" + slug}
+        className="ap-mt-3 ap-flex ap-justify-center ap-rounded-full ap-border ap-border-black/10 ap-px-5 ap-py-3 ap-text-sm ap-font-medium ap-text-black ap-no-underline"
+      >
+        Comprar curso completo · {gs(course.purchase.total)}
+      </Link>
+    );
+  }
   return (
-    <div className="mp-course-options">
-      {course.inscriptionEnabled ? (
-        <Link className="mp-offer-action" to={"/checkout/" + slug}>
-          <span>Inscribirme al curso</span>
-          <span>{gs(Number(course.precio || 0))}/mes</span>
-        </Link>
-      ) : (
-        <span>Inscripción no habilitada</span>
-      )}
-      {course.purchase && (
-        <Link className="mp-offer-action mp-buy" to={"/comprar/" + slug}>
-          <span>Comprar curso completo</span>
-          <span>{gs(course.purchase.total)} total</span>
+    <div className="ap-mt-3 ap-flex ap-flex-wrap ap-items-center ap-gap-3 ap-text-sm ap-font-medium">
+      {course.inscriptionEnabled && (
+        <Link className="ap-text-black ap-font-medium" to={"/checkout/" + slug}>
+          Inscribirme
         </Link>
       )}
-      {Number(course.matricula) > 0 && (
-        <small>Matrícula: {gs(Number(course.matricula))}</small>
-      )}
-      {details && (
-        <Link className="mp-program-link" to={"/cursos/" + slug}>
-          Ver programa
-        </Link>
-      )}
+      <Link className="ap-text-black ap-font-medium" to={"/comprar/" + slug}>
+        {buy}
+      </Link>
     </div>
   );
 }

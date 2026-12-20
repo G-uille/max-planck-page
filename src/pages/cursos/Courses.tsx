@@ -251,7 +251,7 @@ const CourseCatalogCard = ({ course }: { course: any }) => {
           )}
         </div>
 
-        {course.purchase ? <CourseOptions course={course} details /> : <div className="ap-mt-auto ap-pt-5">
+        <div className="ap-mt-auto ap-pt-5">
           {item.price > 0 ? (
             <div className="ap-flex ap-flex-col ap-gap-1">
               {discount.hasDiscount && (
@@ -300,7 +300,8 @@ const CourseCatalogCard = ({ course }: { course: any }) => {
             Ver programa
             <span>→</span>
           </Link>
-        </div>}
+          <CourseOptions course={course} card />
+        </div>
       </div>
     </article>
   );

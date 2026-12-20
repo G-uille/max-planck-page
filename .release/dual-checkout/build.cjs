@@ -71,91 +71,35 @@ async function build() {
     assert.equal(bundle.split(anchor).length, 2, anchor);
     return bundle.indexOf(anchor);
   }
-  function options(anchor, course, details, contact) {
+  // Preserve the original card and checkout expressions. Add links as siblings
+  // of the existing price block, and before the contact link on the detail page.
+  function addCardLinks(anchor, course) {
     const pos = at(anchor);
-    const expression = acorn.parseExpressionAt(bundle, pos, {
+    const parsed = acorn.parseExpressionAt(bundle, pos, {
       ecmaVersion: "latest",
     });
-    const original =
-      expression.type === "SequenceExpression"
-        ? expression.expressions[0]
-        : expression;
-    assert.equal(original.type, "CallExpression");
-    const view =
-      "p.jsx(mpDual.Options,{course:" + course + ",details:" + details + "})";
-    const replacement = contact
-      ? 'p.jsxs("div",{children:[' +
-        view +
-        ',p.jsx("a",{className:"mp-program-link",href:r,children:"Consultar"})]})'
-      : view;
-    let legacy = bundle.slice(pos, original.end);
-    if (details) {
-      legacy =
-        "p.jsxs(p.Fragment,{children:[" +
-        legacy +
-        "," +
-        course +
-        '.inscriptionEnabled&&p.jsx(It,{className:"mp-offer-action",to:"/checkout/"+encodeURIComponent(' +
-        course +
-        '.slug),children:"Inscribirme al curso"})]})';
-    }
+    const node =
+      parsed.type === "SequenceExpression" ? parsed.expressions[0] : parsed;
+    assert.equal(node.type, "CallExpression");
     bundle =
-      bundle.slice(0, pos) +
-      "(" +
+      bundle.slice(0, node.end) +
+      ",p.jsx(mpDual.Options,{card:true,course:" +
       course +
-      ".purchase?" +
-      replacement +
-      ":" +
-      legacy +
-      ")" +
-      bundle.slice(original.end);
+      "})" +
+      bundle.slice(node.end);
   }
-  options(
+  addCardLinks(
     'p.jsxs("div",{className:"ap-mt-5 ap-flex ap-items-end ap-justify-between"',
     "r",
-    true,
-    false,
   );
-  options('p.jsxs("div",{className:"ap-mt-auto ap-pt-8"', "e", true, false);
-  options(
-    'p.jsxs("div",{className:"ap-rounded-[24px] ap-border ap-border-black/10 ap-bg-white ap-p-5",children:[p.jsx("p",{className:"ap-text-xs ap-font-medium ap-uppercase ap-tracking-[.16em] ap-text-black/45",children:"Inversión"',
-    "e",
-    false,
-    true,
-  );
-  // Reuse the published inscription form, summary and mobile consent controls
-  // inside the same checkout frame as purchases. Keep their existing handlers.
-  const frameStart = at(
-    'p.jsxs("div",{className:"ap-min-h-screen ap-bg-[#F7F1E5] ap-px-5 ap-pb-44',
-  );
-  const original = acorn.parseExpressionAt(bundle, frameStart, {
-    ecmaVersion: "latest",
-  });
-  const children = (node) =>
-    node.arguments[1].properties.find((prop) => prop.key.name === "children")
-      .value;
-  const rootNodes = children(original).elements;
-  const desktop = children(children(rootNodes[0]).elements[1]).elements;
-  const fields = children(desktop[0]);
-  const summary = children(desktop[1]).elements[0];
-  const mobileConsent = children(rootNodes[1]).elements[1];
-  const slice = (node) => bundle.slice(node.start, node.end);
-  assert.ok(
-    slice(fields).includes('label:"Nombres *"') &&
-      slice(summary).startsWith("p.jsx(bB,") &&
-      slice(mobileConsent).includes("WhatsApp"),
-  );
-  const frame =
-    'p.jsx(mpDual.Frame,{slug:s.slug,heading:"Completá tu inscripción",courseTitle:s.title,amount:yi(u),fields:' +
-    slice(fields) +
-    ",summary:" +
-    slice(summary) +
-    ",action:p.jsx(mpDual.Action,{valid:!!N,loading:i,onClick:D}),mobileExtra:" +
-    slice(mobileConsent) +
-    ",feedback:" +
-    slice(rootNodes[2]) +
-    "})";
-  bundle = bundle.slice(0, original.start) + frame + bundle.slice(original.end);
+  addCardLinks('p.jsxs("div",{className:"ap-mt-auto ap-pt-8"', "e");
+  const contact =
+    'p.jsx("a",{href:r,target:"_blank",rel:"noreferrer",className:"ap-mt-3 ap-flex ap-justify-center ap-rounded-full ap-border ap-border-black/10 ap-px-5 ap-py-3 ap-text-sm ap-font-medium ap-text-black ap-no-underline",children:"Consultar"})';
+  const contactPos = at(contact);
+  bundle =
+    bundle.slice(0, contactPos) +
+    "p.jsx(mpDual.Options,{course:e})," +
+    bundle.slice(contactPos);
   const route = 'p.jsx(xr,{path:"/checkout"';
   const pos = at(route);
   bundle =
